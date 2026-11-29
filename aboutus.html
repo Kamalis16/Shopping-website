@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Savanna Boutique - About Us</title>
+
+<style>
+
+/* =========================
+   COLOUR PALETTE
+========================= */
+
+:root{
+    --cream:#F5EFE6;
+    --light-beige:#EDE2D3;
+    --sandal:#D8C3A5;
+    --dark-sandal:#B89B78;
+    --button:#A88968;
+    --dark-brown:#3E352D;
+    --light-brown:#756657;
+    --deep-brown:#493D32;
+    --white:#FFFFFF;
+    --border:#DDD0BF;
+}
+
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:var(--cream);
+    color:var(--dark-brown);
+    line-height:1.6;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    background:var(--white);
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(62,53,45,.08);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+
+/* LOGO */
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:bold;
+    color:var(--button);
+    letter-spacing:1px;
+}
+
+
+/* NAVIGATION */
+
+nav a{
+    text-decoration:none;
+    color:var(--dark-brown);
+    margin-left:25px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--button);
+}
+
+
+/* =========================
+   BANNER
+========================= */
+
+.banner{
+    text-align:center;
+    padding:75px 20px;
+    background:var(--light-beige);
+    border-bottom:1px solid var(--border);
+}
+
+.banner p{
+    color:var(--button);
+    letter-spacing:3px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.banner h1{
+    font-family:Georgia,serif;
+    font-size:45px;
+    color:var(--dark-brown);
+    margin-top:15px;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about{
+    width:85%;
+    max-width:1200px;
+    margin:60px auto;
+}
+
+
+/* STORY */
+
+.story{
+    background:var(--white);
+    padding:45px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 5px 20px rgba(62,53,45,.06);
+    text-align:center;
+}
+
+.story h2{
+    font-family:Georgia,serif;
+    color:var(--button);
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.story p{
+    line-height:1.9;
+    color:var(--light-brown);
+    margin-bottom:15px;
+}
+
+
+/* =========================
+   VALUES
+========================= */
+
+.values{
+    margin-top:70px;
+}
+
+.values h2{
+    text-align:center;
+    font-family:Georgia,serif;
+    color:var(--dark-brown);
+    margin-bottom:35px;
+    font-size:32px;
+}
+
+.value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+
+/* VALUE CARD */
+
+.value{
+    background:var(--white);
+    padding:35px 30px;
+    text-align:center;
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 4px 15px rgba(62,53,45,.06);
+    transition:.3s;
+}
+
+.value:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(62,53,45,.10);
+}
+
+.value h3{
+    font-family:Georgia,serif;
+    color:var(--button);
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.value p{
+    line-height:1.7;
+    color:var(--light-brown);
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    margin-top:70px;
+    background:var(--light-beige);
+    padding:50px 30px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    text-align:center;
+}
+
+.contact h2{
+    font-family:Georgia,serif;
+    color:var(--dark-brown);
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+.contact p{
+    margin:12px;
+    color:var(--light-brown);
+}
+
+.contact strong{
+    color:var(--button);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:var(--deep-brown);
+    color:var(--white);
+    text-align:center;
+    padding:45px 20px;
+    margin-top:80px;
+}
+
+footer h3{
+    font-family:Georgia,serif;
+    color:var(--sandal);
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+footer p{
+    margin:8px;
+    color:#D8CFC5;
+}
+
+
+/* =========================
+   MOBILE / TABLET
+========================= */
+
+@media(max-width:800px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+        padding:18px 5%;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        margin:4px 7px;
+        font-size:13px;
+        display:inline-block;
+    }
+
+    .banner{
+        padding:55px 20px;
+    }
+
+    .banner h1{
+        font-size:36px;
+    }
+
+    .about{
+        width:90%;
+    }
+
+    .value-grid{
+        grid-template-columns:1fr;
+    }
+
+    .story{
+        padding:30px 22px;
+    }
+
+    .contact{
+        padding:35px 20px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    .logo{
+        font-size:22px;
+    }
+
+    .banner h1{
+        font-size:30px;
+    }
+
+    .story h2,
+    .values h2{
+        font-size:27px;
+    }
+
+    .contact h2{
+        font-size:25px;
+    }
+
+    nav a{
+        font-size:12px;
+        margin:3px 4px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+         ❀ Savanna Boutique
+    </div>
+
+    <nav>
+
+        <a href="home.html">Home</a>
+
+        <a href="aboutus.html">About Us</a>
+
+        <a href="collection.html">Shop</a>
+
+        <a href="details.html">Details</a>
+
+        <a href="cart.html">Cart🛒</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     BANNER
+========================= -->
+
+<section class="banner">
+
+    <p>KNOW OUR STORY</p>
+
+    <h1>About Savanna Boutique</h1>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<div class="about">
+
+
+    <!-- STORY -->
+
+    <div class="story">
+
+        <h2>Elegance Meets Style</h2>
+
+        <p>
+            At Savanna Boutique, we bring you a beautiful collection
+            of stylish dresses, traditional outfits and modern fashion.
+            Our goal is to make every woman feel confident, comfortable
+            and beautiful.
+        </p>
+
+        <p>
+            We carefully select designs that are suitable for different
+            occasions. From casual outfits to festive collections and
+            party wear, our boutique offers a variety of styles to match
+            different personalities and preferences.
+        </p>
+
+        <p>
+            Fashion is not only about clothing. It is about expressing
+            your personality, celebrating special moments and feeling
+            confident in what you wear.
+        </p>
+
+        <p>
+            At Savanna Boutique, we believe that every dress has the
+            power to make an ordinary moment feel special.
+        </p>
+
+    </div>
+
+
+    <!-- VALUES -->
+
+    <div class="values">
+
+        <h2>Why Choose Us? ✨</h2>
+
+        <div class="value-grid">
+
+
+            <div class="value">
+
+                <h3>👗 Stylish Collection</h3>
+
+                <p>
+                    Our collection includes trendy, elegant and beautiful
+                    dresses for different occasions.
+                </p>
+
+            </div>
+
+
+            <div class="value">
+
+                <h3>💎 Quality & Comfort</h3>
+
+                <p>
+                    We focus on outfits that combine attractive designs
+                    with comfort for everyday confidence.
+                </p>
+
+            </div>
+
+
+            <div class="value">
+
+                <h3>💕 Customer Happiness</h3>
+
+                <p>
+                    We want every customer to enjoy their shopping
+                    experience and find a dress they truly love.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+
+    <div class="contact">
+
+        <h2>Get In Touch With Us 💌</h2>
+
+        <p>
+            <strong>📞 Phone:</strong>
+            +91 98765 43210
+        </p>
+
+        <p>
+            <strong>📧 Email:</strong>
+            savannaboutique@gmail.com
+        </p>
+
+        <p>
+            <strong>📍 Location:</strong>
+            Pondicherry, India
+        </p>
+
+        <p>
+            We would love to hear from you and help you find
+            your perfect style.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h3>❀ Savanna Boutique</h3>
+
+    <p>Fashion • Elegance • Confidence</p>
+
+    <p>📞 +91 98765 43210</p>
+
+    <p>📧 savannaboutique@gmail.com</p>
+
+    <p>📍 Pondicherry, India</p>
+
+    <p>© 2026 Savanna Boutique. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+
+</html>

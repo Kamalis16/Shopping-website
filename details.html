@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Savanna Boutique - Details</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#F5EFE6;
+    color:#3E352D;
+}
+
+/* HEADER */
+
+header{
+    background:#FFFFFF;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(62,53,45,.08);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#A88968;
+}
+
+nav a{
+    text-decoration:none;
+    color:#3E352D;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#A88968;
+}
+
+/* BANNER */
+
+.banner{
+    background:#EDE2D3;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.banner p{
+    color:#A88968;
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+.banner h1{
+    color:#493D32;
+    font-size:42px;
+    margin-top:15px;
+}
+
+/* PRODUCT DETAIL */
+
+.detail-container{
+    width:85%;
+    margin:60px auto;
+}
+
+.product-detail{
+    background:#FFFFFF;
+    padding:35px;
+    border-radius:12px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    box-shadow:0 5px 25px rgba(62,53,45,.10);
+    border:1px solid #DDD0BF;
+}
+
+.product-detail img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* PRODUCT INFO */
+
+.info{
+    padding:20px 0;
+}
+
+.info h2{
+    font-size:35px;
+    color:#493D32;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#A88968;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.info p{
+    line-height:1.8;
+    color:#756657;
+    margin-bottom:20px;
+}
+
+.info h3{
+    color:#6B5948;
+    margin:20px 0 10px;
+}
+
+.info ul{
+    line-height:2;
+    padding-left:20px;
+    color:#756657;
+}
+
+/* ADD TO CART */
+
+.add{
+    background:#A88968;
+    color:#FFFFFF;
+    border:none;
+    padding:14px 28px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    transition:.3s;
+}
+
+.add:hover{
+    background:red;
+}
+
+/* RELATED PRODUCTS */
+
+.related{
+    margin-top:60px;
+}
+
+.related h2{
+    text-align:center;
+    color:#493D32;
+    margin-bottom:30px;
+}
+
+.related-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.related-card{
+    background:#FFFFFF;
+    text-align:center;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 3px 15px rgba(62,53,45,.08);
+    border:1px solid #DDD0BF;
+    transition:.3s;
+}
+
+.related-card:hover{
+    transform:translateY(-5px);
+}
+
+.related-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.related-card h3{
+    color:#493D32;
+    margin:15px;
+}
+
+.related-card a{
+    display:inline-block;
+    margin-bottom:20px;
+    color:#A88968;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.related-card a:hover{
+    color:#6B5948;
+}
+
+/* FOOTER */
+
+footer{
+    background:#493D32;
+    color:#FFFFFF;
+    text-align:center;
+    padding:40px 20px;
+    margin-top:80px;
+}
+
+footer h3{
+    color:#D8C3A5;
+    margin-bottom:10px;
+}
+
+footer p{
+    margin:8px;
+    color:#EDE2D3;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        margin:4px;
+        font-size:13px;
+    }
+
+    .banner h1{
+        font-size:32px;
+    }
+
+    .detail-container{
+        width:90%;
+        margin:40px auto;
+    }
+
+    .product-detail{
+        grid-template-columns:1fr;
+        padding:25px;
+        gap:25px;
+    }
+
+    .product-detail img{
+        height:400px;
+    }
+
+    .info h2{
+        font-size:28px;
+    }
+
+    .related-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:500px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .banner{
+        padding:45px 15px;
+    }
+
+    .banner h1{
+        font-size:27px;
+    }
+
+    .product-detail{
+        padding:18px;
+    }
+
+    .product-detail img{
+        height:350px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+const products={
+
+rose:{
+name:"Rose Elegance Dress",
+price:1499,
+image:"r1.jpg",
+description:"Elegant floral party wear designed to give you a graceful and stylish appearance. Perfect for parties, celebrations and special occasions."
+},
+
+lavender:{
+name:"Lavender Dream Dress",
+price:1799,
+image:"lav.jpeg",
+description:"Soft and stylish evening wear with a beautiful look. A perfect choice for evening events and memorable occasions."
+},
+
+blue:{
+name:"Royal Blue Gown",
+price:2199,
+image:"royalblue.jpeg",
+description:"Premium party collection designed for a sophisticated and confident appearance. Perfect for grand celebrations."
+},
+
+peach:{
+name:"Peach Blossom Dress",
+price:1299,
+image:"peach.jpg",
+description:"Cute and comfortable casual wear designed for everyday elegance and relaxed occasions."
+},
+
+emerald:{
+name:"Emerald Queen Dress",
+price:2499,
+image:"green.jpg",
+description:"Elegant festive collection that combines beautiful styling with a confident and graceful appearance."
+},
+
+sunset:{
+name:"Sunset Party Dress",
+price:1999,
+image:"party.jpg",
+description:"Trendy and beautiful party wear designed to make your special moments more memorable."
+}
+
+};
+
+
+function loadProduct(){
+
+    let params=new URLSearchParams(window.location.search);
+
+    let type=params.get("product") || "rose";
+
+    let product=products[type] || products.rose;
+
+    document.getElementById("productImage").src=product.image;
+
+    document.getElementById("productImage").alt=product.name;
+
+    document.getElementById("productName").innerText=product.name;
+
+    document.getElementById("productPrice").innerText="₹"+product.price;
+
+    document.getElementById("description").innerText=product.description;
+
+    document.getElementById("addButton").onclick=function(){
+
+        let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+        let existing=cart.find(item=>item.name===product.name);
+
+        if(existing){
+
+            existing.quantity++;
+
+        }
+        else{
+
+            cart.push({
+                name:product.name,
+                price:product.price,
+                image:product.image,
+                quantity:1
+            });
+
+        }
+
+        localStorage.setItem("savannaCart",JSON.stringify(cart));
+
+        alert(product.name+" added to cart! 🛒");
+
+    };
+
+}
+
+</script>
+
+</head>
+
+
+<body onload="loadProduct()">
+
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">❀ Savanna Boutique</div>
+
+<nav>
+
+<a href="home.html">Home</a>
+
+<a href="aboutus.html">About Us</a>
+
+<a href="collection.html">Shop</a>
+
+<a href="details.html">Details</a>
+
+<a href="cart.html">Cart 🛒</a>
+
+</nav>
+
+</header>
+
+
+<!-- BANNER -->
+
+<section class="banner">
+
+<p>PRODUCT DETAILS</p>
+
+<h1>Discover Your Style ✨</h1>
+
+</section>
+
+
+<!-- PRODUCT DETAILS -->
+
+<div class="detail-container">
+
+
+<div class="product-detail">
+
+
+<div>
+
+<img id="productImage" src="p11.jpg" alt="Product">
+
+</div>
+
+
+<div class="info">
+
+<h2 id="productName">
+Rose Elegance Dress
+</h2>
+
+<div class="price" id="productPrice">
+₹1,499
+</div>
+
+<p id="description">
+Elegant floral party wear designed to give you
+a graceful and stylish appearance.
+</p>
+
+
+<h3>Product Features</h3>
+
+<ul>
+
+<li>Elegant and trendy design</li>
+
+<li>Comfortable for special occasions</li>
+
+<li>Perfect for parties and celebrations</li>
+
+<li>Stylish and feminine appearance</li>
+
+<li>Beautiful finish and attractive look</li>
+
+</ul>
+
+
+<button class="add" id="addButton">
++ Add to Cart 🛒
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RELATED PRODUCTS -->
+
+<div class="related">
+
+<h2>You May Also Like ✨</h2>
+
+<div class="related-grid">
+
+
+<div class="related-card">
+
+<img src="lav.jpeg" alt="Lavender Dream Dress">
+
+<h3>Lavender Dream Dress</h3>
+
+<a href="details.html?product=lavender">
+View Details
+</a>
+
+</div>
+
+
+<div class="related-card">
+
+<img src="green.jpg" alt="Emerald Queen Dress">
+
+<h3>Emerald Queen Dress</h3>
+
+<a href="details.html?product=emerald">
+View Details
+</a>
+
+</div>
+
+
+<div class="related-card">
+
+<img src="party.jpg" alt="Sunset Party Dress">
+
+<h3>Sunset Party Dress</h3>
+
+<a href="details.html?product=sunset">
+View Details
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>❀ Savanna Boutique</h3>
+
+<p>Fashion • Elegance • Confidence</p>
+
+<p>📞 +91 98765 43210</p>
+
+<p>📧 savannaboutique@gmail.com</p>
+
+<p>📍 Pondicherry, India</p>
+
+<p>© 2026 Savanna Boutique. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+</html>

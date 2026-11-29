@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Savanna Boutique - Cart</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#F5EFE6;
+    color:#3E352D;
+}
+
+/* HEADER */
+
+header{
+    background:#FFFFFF;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(62,53,45,.08);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#A88968;
+}
+
+nav a{
+    text-decoration:none;
+    color:#3E352D;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#A88968;
+}
+
+/* BANNER */
+
+.banner{
+    text-align:center;
+    background:#EDE2D3;
+    padding:60px 20px;
+}
+
+.banner p{
+    color:#A88968;
+    letter-spacing:3px;
+    font-weight:bold;
+}
+
+.banner h1{
+    color:#493D32;
+    font-size:42px;
+    margin-top:15px;
+}
+
+/* CART CONTAINER */
+
+.cart-container{
+    width:85%;
+    margin:50px auto;
+}
+
+/* CART ITEM */
+
+.cart-item{
+    background:#FFFFFF;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 3px 15px rgba(62,53,45,.08);
+    border:1px solid #DDD0BF;
+}
+
+.cart-item img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.cart-info{
+    flex:1;
+}
+
+.cart-info h3{
+    color:#493D32;
+    margin-bottom:8px;
+}
+
+.cart-info p{
+    color:#756657;
+    margin:5px 0;
+}
+
+/* QUANTITY */
+
+.quantity button{
+    padding:6px 12px;
+    margin:3px;
+    border:none;
+    background:#A88968;
+    color:#FFFFFF;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.quantity button:hover{
+    background:red;
+}
+
+.remove{
+    background:#756657 !important;
+}
+
+.remove:hover{
+    background:red !important;
+}
+
+/* BUY NOW */
+
+.buy-now{
+    background:#B89B78 !important;
+    color:#FFFFFF;
+    padding:10px 20px !important;
+    border-radius:22px !important;
+    font-weight:bold;
+    margin-top:10px !important;
+    border:none;
+    cursor:pointer;
+}
+
+.buy-now:hover{
+    background:red !important;
+}
+
+/* SUMMARY */
+
+.summary{
+    background:#FFFFFF;
+    padding:30px;
+    margin-top:30px;
+    border-radius:10px;
+    box-shadow:0 3px 15px rgba(62,53,45,.08);
+    border:1px solid #DDD0BF;
+}
+
+.summary h2{
+    color:#493D32;
+    margin-bottom:20px;
+}
+
+.summary p{
+    color:#756657;
+}
+
+.total{
+    font-size:25px;
+    color:#A88968;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+/* CHECKOUT */
+
+.checkout{
+    background:#A88968;
+    border:none;
+    color:#FFFFFF;
+    padding:13px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.checkout:hover{
+    background:red;
+}
+
+/* CONTINUE SHOPPING */
+
+.continue{
+    display:inline-block;
+    margin-top:20px;
+    color:#A88968;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.continue:hover{
+    color:#493D32;
+}
+
+/* EMPTY CART */
+
+.empty{
+    text-align:center;
+    background:#FFFFFF;
+    padding:70px 20px;
+    border-radius:10px;
+    border:1px solid #DDD0BF;
+    box-shadow:0 3px 15px rgba(62,53,45,.08);
+}
+
+.empty h2{
+    color:#493D32;
+    margin-bottom:15px;
+}
+
+.empty p{
+    color:#756657;
+}
+
+/* FOOTER */
+
+footer{
+    background:#493D32;
+    color:#FFFFFF;
+    text-align:center;
+    padding:40px 20px;
+    margin-top:80px;
+}
+
+footer h3{
+    color:#D8C3A5;
+    margin-bottom:10px;
+}
+
+footer p{
+    margin:8px;
+    color:#EDE2D3;
+}
+
+/* TABLET */
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        margin:4px;
+        font-size:13px;
+    }
+
+    .banner h1{
+        font-size:34px;
+    }
+
+    .cart-container{
+        width:90%;
+    }
+
+    .cart-item{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .cart-info{
+        width:100%;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+
+    nav a{
+        font-size:12px;
+    }
+
+    .banner{
+        padding:45px 15px;
+    }
+
+    .banner h1{
+        font-size:28px;
+    }
+
+    .cart-container{
+        width:92%;
+        margin:35px auto;
+    }
+
+    .cart-item img{
+        width:150px;
+        height:150px;
+    }
+
+    .summary{
+        padding:22px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+function displayCart(){
+
+    let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+    let container=document.getElementById("cartItems");
+
+    let total=0;
+
+    if(cart.length===0){
+
+        container.innerHTML=`
+        <div class="empty">
+
+            <h2>Your cart is empty 🛒</h2>
+
+            <p>
+            Looks like you haven't added anything yet.
+            Explore our collection and find your perfect dress.
+            </p>
+
+            <a href="collection.html" class="continue">
+            Continue Shopping →
+            </a>
+
+        </div>`;
+
+        document.getElementById("total").innerText="Total: ₹0";
+
+        return;
+    }
+
+    container.innerHTML="";
+
+    cart.forEach((item,index)=>{
+
+        let subtotal=item.price*item.quantity;
+
+        total+=subtotal;
+
+        container.innerHTML+=`
+
+        <div class="cart-item">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-info">
+
+                <h3>${item.name}</h3>
+
+                <p>Price: ₹${item.price}</p>
+
+                
+
+                <div class="quantity">
+
+                    <button onclick="changeQuantity(${index},-1)">
+                    −
+                    </button>
+
+                    <strong>${item.quantity}</strong>
+
+                    <button onclick="changeQuantity(${index},1)">
+                    +
+                    </button>
+
+                    <button class="remove"
+                    onclick="removeItem(${index})">
+                    Remove
+                    </button>
+
+                </div>
+
+                <button class="buy-now"
+                onclick="buyNow(${index})">
+                 Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("total").innerText="Total: ₹"+total;
+
+}
+
+
+/* CHANGE QUANTITY */
+
+function changeQuantity(index,value){
+
+    let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+    cart[index].quantity+=value;
+
+    if(cart[index].quantity<=0){
+
+        cart.splice(index,1);
+
+    }
+
+    localStorage.setItem("savannaCart",JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+
+/* REMOVE ITEM */
+
+function removeItem(index){
+
+    let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+    cart.splice(index,1);
+
+    localStorage.setItem("savannaCart",JSON.stringify(cart));
+
+    displayCart();
+
+}
+
+
+/* BUY NOW FOR INDIVIDUAL PRODUCT */
+
+function buyNow(index){
+
+    let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+    let item=cart[index];
+
+    let total=item.price*item.quantity;
+
+    alert(
+        "🎉 Order Confirmed!\n\n"+
+        "Product: "+item.name+"\n"+
+        "Quantity: "+item.quantity+"\n"+
+        "Total: ₹"+total+"\n\n"+
+        "Thank you for shopping with Savanna Boutique! 💕"
+    );
+
+}
+
+
+/* BUY ALL ITEMS */
+
+function checkout(){
+
+    let cart=JSON.parse(localStorage.getItem("savannaCart")) || [];
+
+    if(cart.length===0){
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    let total=0;
+
+    cart.forEach(item=>{
+
+        total+=item.price*item.quantity;
+
+    });
+
+    alert(
+        "🎉 Order Confirmed!\n\n"+
+        "Total Amount: ₹"+total+
+        "\n\nThank you for shopping with Savanna Boutique! 💕"
+    );
+
+}
+
+</script>
+
+</head>
+
+
+<body onload="displayCart()">
+
+
+<header>
+
+<div class="logo">❀ Savanna Boutique</div>
+
+<nav>
+
+<a href="home.html">Home</a>
+
+<a href="aboutus.html">Aboutus</a>
+
+<a href="collection.html">Shop</a>
+
+<a href="details.html">Details</a>
+
+<a href="cart.html">Cart🛒</a>
+
+</nav>
+
+</header>
+
+
+<section class="banner">
+
+<p>YOUR SHOPPING BAG</p>
+
+<h1>🛒 Your Cart</h1>
+
+</section>
+
+
+<div class="cart-container">
+
+<div id="cartItems"></div>
+
+
+<div class="summary">
+
+<h2>Order Summary</h2>
+
+<p>
+Review your selected dresses before placing your order.
+</p>
+
+<div class="total" id="total">
+Total: ₹0
+</div>
+
+<button class="checkout" onclick="checkout()">
+ Buy All Now
+</button>
+
+<br>
+
+<a href="collection.html" class="continue">
+← Continue Shopping
+</a>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h3>❀ Savanna Boutique</h3>
+
+<p>Fashion • Elegance • Confidence</p>
+
+<p>📞 +91 98765 43210</p>
+
+<p>📧 savannaboutique@gmail.com</p>
+
+<p>📍 Pondicherry, India</p>
+
+<p>© 2026 Savanna Boutique. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+</html>
